@@ -1,12 +1,12 @@
 ---
 name: prd-architect
 license: MIT
-description: "Create, interview for, merge, revise, or review a product requirements document (PRD) and turn it into a traceable delivery plan. Use for product discovery leading to a PRD, feature scope with acceptance criteria, or requests like buat PRD, gabungkan requirement, audit PRD, and pecah PRD jadi task. Skip routine coding, debugging, and pull request reviews."
+description: "Draft, review, revise, or merge product requirements documents (PRDs). Use for discovery interviews, defining feature scope and acceptance criteria, or breaking a PRD into tasks with dependencies. Skip routine coding, debugging, and pull request reviews."
 ---
 
 # PRD Architect
 
-Work in the user's language and respect their format, audience, and requested level of detail. Keep decisions about product behavior separate from implementation proposals.
+Use English unless the user requests another language. Respect their format, audience, and requested level of detail. Keep decisions about product behavior separate from implementation proposals.
 
 Use only capabilities available in this session. The entire workflow can run in conversation. If a linked resource is unavailable, continue from these instructions. If you cannot read the project, work from the supplied text and ask for a specific excerpt only when it changes the answer. Return copy-ready Markdown when you cannot save files.
 

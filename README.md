@@ -1,47 +1,53 @@
 # PRD Architect
 
-**[Bismaajih](https://github.com/Bismaajih)** · Agent Skills · Markdown · Prompt · [MIT](LICENSE)
+**[Bismaajih](https://github.com/Bismaajih)** · Agent Skills · Markdown · [MIT](LICENSE)
 
-Ubah ide fitur menjadi PRD yang menjelaskan masalah pengguna, batas rilis, dan cara menguji setiap kebutuhan. Kamu juga bisa mengaudit PRD, menyatukan beberapa versi, atau menyusun tugas implementasi beserta dependensinya. Bahasa keluaran mengikuti permintaanmu.
+Turn a feature idea into a product requirements document (PRD) that defines the user problem, the release scope, and how to test each requirement. You can also review a draft, reconcile conflicting versions, or break an approved plan into tasks and dependencies.
 
-## Pilih cara pakai
+PRD Architect uses English by default. Ask for another language in your request if you prefer.
 
-| Tempat kerja | Pakai ini | Cara memulai |
+[See a sample PRD](skills/prd-architect/references/example.md) · [Read the skill](skills/prd-architect/SKILL.md) · [View the tests](docs/testing.md)
+
+## Choose a format
+
+| Where you work | What to use | How to start |
 | --- | --- | --- |
-| Chat biasa, termasuk ChatGPT, Claude, Gemini, DeepSeek, Grok atau model lokal | [Prompt pendek](portable/prompt.txt) | Salin isi file, tambahkan brief di bawahnya, kirim dalam satu pesan. |
-| Chat yang menerima dokumen | [Panduan mandiri](portable/PRD-Architect.md) | Lampirkan file dan minta AI menggunakan panduan untuk brief kamu. Semua contoh dan templat ada di dalamnya. |
-| Custom GPT atau Gem | [Prompt pendek](portable/prompt.txt) | Tempel di kolom Instructions. Bila tersedia, tambahkan panduan lengkap sebagai referensi dan uji di pratinjau. |
-| Claude yang menyediakan unggahan skill | [Paket ZIP](portable/prd-architect.zip) | Unduh file ZIP ini, unggah sebagai skill, lalu aktifkan. Gunakan arsip paket, bukan unduhan seluruh repo. |
-| Codex, Claude Code, OpenCode, Gemini CLI, Copilot dan editor dengan Agent Skills | [Folder paket](skills/prd-architect) | Ikuti instalasi lokal di bawah. |
+| ChatGPT, Claude, Gemini, DeepSeek, Grok, or a local chat model | [Short prompt](portable/prompt.txt) | Paste the prompt and add your brief in the same message. |
+| Chat with file attachments | [Standalone guide](portable/PRD-Architect.md) | Attach the guide and ask the assistant to apply it to your brief. The file includes the template and example. |
+| Custom GPT or Gem | [Short prompt](portable/prompt.txt) | Paste it into the instructions field. Where supported, add the full guide as reference material and try a sample request in preview. |
+| Claude with skill uploads enabled | [Skill ZIP](portable/prd-architect.zip) | Download this ZIP, upload it as a skill, and enable it. The archive contains the skill folder. |
+| Codex, Claude Code, OpenCode, Gemini CLI, Copilot, or another Agent Skills client | [Skill folder](skills/prd-architect) | Follow the [local installation instructions](#local-installation). |
 
-[Contoh hasil](skills/prd-architect/references/example.md) · [Cara kerja](skills/prd-architect/SKILL.md) · [Pengujian](docs/testing.md)
+## Try it
 
-## Contoh pertama
+After adding the prompt or installing the skill, send this request.
 
-Setelah menempel prompt atau memasang skill, coba permintaan berikut.
+> Use PRD Architect to draft a short PRD for booking six meeting rooms in 30-minute slots. Prevent double bookings. Leave calendar integration for a later release. State assumptions, break the work into tasks, and check that each task maps to an acceptance criterion.
 
-> Gunakan PRD Architect. Buat PRD singkat fitur reservasi ruang rapat untuk enam ruangan. Setiap sesi 30 menit. Cegah pemesanan ganda. Integrasi kalender ditunda. Buat daftar task dan periksa hubungan kebutuhan, uji, dan task. Tandai asumsi.
+If you're still exploring the idea, add “Ask me about the most important decision first.” If you want a draft immediately, add “Proceed without questions and flag unresolved decisions.”
 
-Untuk memulai dari ide mentah, tambahkan “Tanyakan satu keputusan terpenting dulu.” Untuk langsung mendapat draf, tambahkan “Jangan tanya dulu. Tandai keputusan yang belum tersedia.”
-
-| Tugas | Contoh arahan |
+| Goal | Example request |
 | --- | --- |
-| Review | Audit PRD ini. Urutkan masalah menurut dampak, kutip ID, lalu sarankan uji. Jangan edit dokumennya. |
-| Konsolidasi | Gabungkan draf A dan B. Pertahankan keputusan yang disetujui dan petakan ID lama untuk QA. |
-| Perencanaan | Pecah PRD ini menjadi task kecil. Pisahkan pekerjaan yang terhambat, lalu cek dependensi melingkar. |
+| Review | Review this PRD. Rank issues by impact, cite the relevant IDs, and suggest tests. Leave the document unchanged. |
+| Merge | Reconcile drafts A and B. Preserve approved decisions and map the original IDs for QA. |
+| Plan | Break this PRD into small tasks. Identify blocked work and check for circular dependencies. |
 
-## Instalasi lokal
+## Local installation
 
-Jalankan dari root repo dengan Python 3.10+ jika ingin memakai installer tanpa dependensi tambahan. Untuk pengguna yang punya akses ke repo private ini, salinan lokal bisa diperoleh dengan `git clone https://github.com/Bismaajih/prd-architect.git`.
+Clone the repository and run the installer with Python 3.10 or newer. It uses only the Python standard library.
 
 ```sh
+git clone https://github.com/Bismaajih/prd-architect.git
+cd prd-architect
 python tools/install.py shared claude --dry-run
 python tools/install.py shared claude
 ```
 
-Perintah tersebut menyiapkan dua lokasi global. Jalankan hanya `shared` atau `claude` bila satu lokasi cukup. Buka sesi baru setelah pemasangan. Installer mengecek semua tujuan sebelum menulis, melewati versi yang identik, dan berhenti bila menemukan versi berbeda. Pembaruan repo tidak mengubah salinan terpasang secara otomatis.
+This installs the skill for your user account in two locations. Use just `shared` or `claude` if you only need one. Start a new session after installation.
 
-| Target | Lokasi pengguna | Lokasi proyek |
+The installer checks all destinations before writing. It skips identical copies and stops if it finds a different version. Updating the repository leaves installed copies unchanged.
+
+| Target | User directory | Project directory |
 | --- | --- | --- |
 | `shared` | `~/.agents/skills` | `.agents/skills` |
 | `claude` | `~/.claude/skills` | `.claude/skills` |
@@ -49,36 +55,36 @@ Perintah tersebut menyiapkan dua lokasi global. Jalankan hanya `shared` atau `cl
 | `copilot` | `~/.copilot/skills` | `.github/skills` |
 | `opencode` | `~/.config/opencode/skills` | `.opencode/skills` |
 
-Utamakan `shared` untuk aplikasi yang mengenali direktori bersama. Pilih direktori khusus aplikasi hanya bila perlu. Untuk memasang di satu proyek atau folder khusus, ganti contoh path ini dengan lokasi milikmu.
+Prefer `shared` when your client supports the shared directory. For a single project or a custom skills directory, replace the sample paths below with your own.
 
 ```sh
 python tools/install.py shared --project "/path/to/project"
 python tools/install.py --dest "/path/to/other/skills"
 ```
 
-Tanpa Python, salin folder `skills/prd-architect` lengkap ke folder skill aplikasi. Pastikan susunan akhirnya `skills/prd-architect/SKILL.md`. Periksa salinan yang sudah ada sebelum menggantinya.
+Without Python, copy the entire `skills/prd-architect` folder into the client's skills directory. Check that the resulting path ends in `skills/prd-architect/SKILL.md`. Compare existing copies before replacing them.
 
-### Agent lain dengan CLI skills
+### Optional installation with the skills CLI
 
-Jika menggunakan Node.js yang sesuai, jalankan dari root repo. Contoh pertama hanya melihat paket. Contoh kedua memasang ke target yang disebutkan. Sesuaikan nama target dengan [daftar agent CLI](https://github.com/vercel-labs/skills/blob/v1.12.2/docs/agents.md). Pilih salah satu jalur instalasi agar tidak membuat salinan ganda.
+With a compatible Node.js installation, run these commands from the repository root. The first lists available skills. The second installs PRD Architect for the named clients. Choose your targets from the [CLI agent list](https://github.com/vercel-labs/skills/blob/v1.12.2/docs/agents.md). Use one installation method per client to avoid duplicate copies.
 
 ```sh
 npx skills@1.12.2 add . --list
 npx skills@1.12.2 add . --skill prd-architect --global --agent cursor gemini-cli --copy
 ```
 
-CLI pihak ketiga ini opsional. Perhatikan [pengaturan telemetri](https://github.com/vercel-labs/skills/blob/v1.12.2/docs/troubleshooting.md) saat menggunakan repo private. Gunakan installer Python untuk instalasi lokal tanpa akses jaringan.
+Review the third-party CLI's [telemetry settings](https://github.com/vercel-labs/skills/blob/v1.12.2/docs/troubleshooting.md) before installing. The Python installer works offline from a local checkout.
 
-### Pemanggilan
+## Invoke the skill
 
-- **Codex** — `$prd-architect Buat PRD untuk fitur favorit.`
-- **Claude Code** — `/prd-architect Audit PRD ini dan jelaskan gap-nya.`
-- **OpenCode, Gemini CLI dan Copilot** — minta agent memakai skill `prd-architect` untuk tugas yang diinginkan. Pemilihan otomatis dan daftar perintah bergantung pada klien.
-- **Chat biasa** — tempel prompt atau lampirkan panduan pada percakapan yang sama. Nama skill saja belum memberi model akses ke file lokal.
+- **Codex** — `$prd-architect Draft a PRD for saved books.`
+- **Claude Code** — `/prd-architect Review this PRD and identify missing acceptance checks.`
+- **OpenCode, Gemini CLI, and Copilot** — Ask the agent to use `prd-architect` for the task. Automatic selection and command menus vary by client.
+- **General chat** — Paste the prompt or attach the guide in the same conversation. A chat assistant needs the actual instructions to use a local skill.
 
-## Pemeriksaan dan distribusi
+## Check a plan and rebuild the package
 
-Panduan dapat dipakai tanpa terminal. Jika kode proyek tidak tersedia, berikan cuplikan relevan. Jika Python tersedia, pemeriksa opsional dapat mengecek [format daftar dengan ID](skills/prd-architect/references/trace.md). Hasilnya hanya membuktikan struktur hubungan. Pengujian produk dan keputusan persetujuan tetap terpisah.
+You can use the guide without a terminal. If the assistant cannot access your project, provide relevant excerpts. The optional Python checker validates links in the [compact record format](skills/prd-architect/references/trace.md). A passing result leaves product testing and stakeholder approval outstanding.
 
 ```sh
 python skills/prd-architect/scripts/check_trace.py skills/prd-architect/references/example.md --handoff --json
@@ -86,14 +92,14 @@ python tools/build.py --check
 python -B -m unittest discover -s tests -v
 ```
 
-Setelah menyunting sumber di `skills/prd-architect`, jalankan `python tools/build.py` untuk membangun ulang panduan lengkap dan ZIP. Prompt pendek dirawat tersendiri agar tetap ringkas.
+After editing `skills/prd-architect`, run `python tools/build.py` to regenerate the standalone guide and ZIP. Edit the short prompt separately to keep it concise.
 
-## Lisensi
+## License
 
-PRD Architect menggunakan [Lisensi MIT](LICENSE). Hak cipta © 2026 Bismaajih.
+Copyright © 2026 Bismaajih. Released under the [MIT License](LICENSE).
 
-Kamu boleh memakai, mengubah, dan mendistribusikan proyek ini, termasuk untuk keperluan komersial. Sertakan pemberitahuan hak cipta dan izin MIT dalam setiap salinan atau bagian substansial yang dibagikan. Jika membagikan prompt pendek secara terpisah, sertakan [salinan lisensi](portable/LICENSE).
+You may use, modify, and distribute the project, including commercially. Include the copyright and permission notices in all copies or substantial portions. When distributing the short prompt separately, include the [portable license](portable/LICENSE).
 
-## Dokumentasi platform
+## Platform documentation
 
 [Agent Skills](https://agentskills.io/specification) · [Codex](https://developers.openai.com/codex/skills/) · [Claude Code](https://code.claude.com/docs/en/skills) · [Claude Skills](https://support.claude.com/en/articles/12512198-how-to-create-custom-skills) · [Gemini CLI](https://geminicli.com/docs/cli/skills/) · [OpenCode](https://opencode.ai/docs/skills/) · [GitHub Copilot](https://docs.github.com/en/copilot/concepts/agents/about-agent-skills) · [GPT](https://help.openai.com/en/articles/8554397-creating-a-gpt) · [Gem](https://support.google.com/gemini/answer/15235603?hl=en)

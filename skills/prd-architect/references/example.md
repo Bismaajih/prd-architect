@@ -1,31 +1,31 @@
-# Contoh PRD dan rencana pengerjaan
+# Sample PRD and delivery plan
 
-Contoh fiktif. Aturan akses dan data di bawah berasal dari brief simulasi.
+This fictional example uses the access rules and data from a simulated brief.
 
-## Ekspor antrean dukungan
+## Exporting a support queue
 
-**Draf.** Koordinator giliran menyalin nomor tiket satu per satu untuk serah terima. Mereka perlu daftar tiket terbuka yang sesuai filter aktif. Saat ini, menurut brief, agen juga bisa membaca daftar tetapi tidak boleh mengekspor.
+**Draft.** Shift coordinators copy ticket IDs one at a time when handing work over to the next shift. They need a list of open tickets that match the active filters. According to the brief, support agents can view the queue but cannot export it.
 
-**Hasil yang dicari.** Kurangi waktu dari pemilihan filter hingga daftar siap diserahkan. Usulan pengukuran berupa median durasi per serah terima, dibandingkan sebelum dan sesudah uji coba menggunakan catatan pengamat. Durasi awal, target, dan periode pengamatan belum disepakati. Jangan masukkan isi tiket ke berkas.
+**Desired outcome.** Reduce the time between selecting filters and preparing the handoff list. Compare the median time per handoff before and during a pilot using observer notes. The team still needs to agree on the baseline, target, and observation period.
 
-**Batas rilis.** Satu antrean per ekspor. Seluruh hasil filter termasuk halaman berikutnya. Catatan tiket dan informasi pemohon tetap di luar ekspor.
+**Release scope.** Export one queue at a time. Include matches from every page. Exclude ticket text, internal notes, and requester information.
 
-- R1 [must] Koordinator dapat mengunduh CSV berisi satu kolom ticket_id untuk semua tiket terbuka yang cocok dengan filter saat ekspor diminta, tanpa duplikat. Jika tidak ada hasil, tampilkan pesan tanpa membuat berkas.
-- R2 [must] Saat berkas diminta, periksa kembali peran. Tolak pengguna yang bukan koordinator tanpa mengirim data.
-- R3 [later] Pengiriman otomatis ke email setiap akhir giliran.
+- R1 [must] Coordinators can download a CSV with one column, `ticket_id`. Include each open ticket that matches the filters at the time of the request exactly once. If nothing matches, show a message without creating a file.
+- R2 [must] Recheck the user's role when they request the file. Deny access to anyone who is not a coordinator without sending ticket data.
+- R3 [later] Email the export automatically at the end of each shift.
 
-## Kriteria penerimaan
+## Acceptance criteria
 
-- AC1 [R1] Dengan A dan B terbuka pada dua halaman yang cocok, C tertutup, dan D di luar filter, ekspor koordinator hanya berisi header ticket_id serta A dan B masing-masing sekali.
-- AC2 [R1] Saat filter tidak menghasilkan tiket terbuka, koordinator melihat pesan “Tidak ada tiket” dan tidak menerima unduhan.
-- AC3 [R2] Agen yang meminta berkas secara langsung menerima penolakan tanpa baris tiket.
-- AC4 [R2] Koordinator yang diturunkan menjadi agen setelah membuka daftar tetapi sebelum meminta berkas menerima penolakan yang sama.
+- AC1 [R1] Open tickets A and B match the filter on separate pages. C is closed and D falls outside the filter. The coordinator's CSV contains only the `ticket_id` header and one row each for A and B.
+- AC2 [R1] When the filter matches no open tickets, the coordinator sees “No tickets found” and receives no download.
+- AC3 [R2] An agent requesting the file directly receives an access denial and no ticket data.
+- AC4 [R2] A coordinator who loses that role after opening the queue but before requesting the file receives the same denial.
 
-**Risiko.** Daftar yang berubah saat pengguna berpindah halaman bisa menggandakan tiket. Uji dengan satu tiket yang berpindah halaman dan pastikan ID hanya muncul sekali. Perlu keputusan terpisah tentang batas ukuran ekspor sebelum peluncuran skala besar.
+**Risk.** Changes to the queue can move a ticket between pages during an export. Test that case and verify that its ID appears only once. Decide on an export size limit before a wider rollout.
 
-## Rencana usulan
+## Proposed delivery plan
 
-- T1 [AC3,AC4] [after=-] Periksa akses saat permintaan ekspor dan buktikan kedua jalur penolakan tidak mengirim isi tiket.
-- T2 [AC1,AC2] [after=T1] Sediakan ekspor untuk koordinator dan uji isi berkas lintas halaman serta pesan hasil kosong.
+- T1 [AC3,AC4] [after=-] Check permissions at export time and demonstrate that neither denial path returns ticket data.
+- T2 [AC1,AC2] [after=T1] Add the coordinator export and verify the CSV across pages and the message for an empty result.
 
-Belum ada implementasi, persetujuan, atau pengujian produk.
+This draft awaits approval. Implementation and product testing have not started.

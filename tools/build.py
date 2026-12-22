@@ -20,7 +20,7 @@ SECTIONS = {
     "references/handoff.md": "Delivery planning",
     "references/trace.md": "Optional record format",
     "assets/prd.md": "Adaptable PRD outline",
-    "references/example.md": "Fictional example in Indonesian",
+    "references/example.md": "Worked example",
 }
 
 
