@@ -1,6 +1,6 @@
 # Optional trace check
 
-Use this local check for the compact format only. Preserve other schemas and inspect their links manually. See [a complete example](example.md).
+Use this syntax for the compact format only. Preserve other schemas and inspect their links manually. See [a complete example](example.md).
 
 Use one plain Markdown bullet per record, starting at the left margin. IDs use positive integers without leading zeroes. Replace bracketed template descriptions with actual text. Records consisting solely of a bracketed placeholder, TODO or TBD fail the check. Place explanatory prose outside the record prefix.
 
@@ -14,6 +14,12 @@ Use one plain Markdown bullet per record, starting at the left margin. IDs use p
 ```
 
 A check belongs to one release requirement. A task can cover several checks, e.g. `[AC1,AC2]`, and can depend on several tasks, e.g. `[after=T1,T2]`. Use `[after=-]` for independent work. Exclude deferred items from acceptance and tasks. Keep examples of the syntax in fenced code blocks.
+
+## Manual check
+
+List every release ID and its linked checks. For a handoff, list the tasks covering each check. Read the task references back to the original obligations. Flag duplicate IDs, unknown references, release gaps and deferred items that reappear. To check dependency order, repeatedly select tasks with all prerequisites already listed. If work remains with no selectable task, look for a missing prerequisite or cycle. Report unresolved decisions separately even when the order is valid.
+
+## Optional local checker
 
 Run from the skill directory with Python 3.10+ and absolute input paths if needed. Resolve the script relative to the installed skill, not the project. It reads UTF-8 files without changing them.
 

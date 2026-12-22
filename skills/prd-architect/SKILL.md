@@ -7,6 +7,8 @@ description: "Create, interview for, merge, revise, or review a product requirem
 
 Work in the user's language and respect their format, audience, and requested level of detail. Keep decisions about product behavior separate from implementation proposals.
 
+Use only capabilities available in this session. The entire workflow can run in conversation. If a linked resource is unavailable, continue from these instructions. If you cannot read the project, work from the supplied text and ask for a specific excerpt only when it changes the answer. Return copy-ready Markdown when you cannot save files.
+
 ## Choose the deliverable
 
 - **Discover or draft** from a rough idea, notes, or an existing product. Follow [discovery](references/discovery.md). Prefer a short brief for one decision. For a substantial feature, adapt the [PRD outline](assets/prd.md). Use a section-by-section interview only if requested.
@@ -15,6 +17,8 @@ Work in the user's language and respect their format, audience, and requested le
 - **Hand off** a PRD to engineering, QA, or an agent when requested. Follow [delivery planning](references/handoff.md). Produce an ordered, testable plan. Keep external actions separate from planning.
 
 Combine modes when asked. If the user only needs an answer about one requirement, stay on that question.
+
+If the user only activates this skill, ask what product decision they need help with. For a new PRD without a template, cover the user and problem, measurable outcome, scope and exclusions, expected behavior, acceptance checks, risks and open decisions. Use a compact brief for small changes.
 
 ## Establish the facts
 
@@ -27,6 +31,8 @@ Combine modes when asked. If the user only needs an answer about one requirement
 
 Trace the core problem to an observable outcome and each release requirement to a check. Include a consequential failure or boundary case where applicable. Keep deferred ideas out of the release plan. Distinguish verified facts, proposals, assumptions and unresolved decisions close to the affected text.
 
-When using the optional traceable list format, see [trace checks](references/trace.md) for a local structural check and [a worked example](references/example.md). Check other formats directly. A passing structural check cannot establish accuracy, approval or completed testing.
+For a structured handoff, map requirements to checks and checks to tasks. Review both directions for missing links and deferred work. Order tasks by prerequisites and flag cycles or blocked decisions. If a script is unavailable, do this manually and say so. A passing structural check cannot establish accuracy, approval or completed testing.
+
+For the optional Markdown record syntax, see [trace checks](references/trace.md) and [a worked example](references/example.md). The local checker is optional. Only claim you ran it if you observed the result.
 
 Finish with the requested artifact, the most important remaining decision if any, and what was actually verified.

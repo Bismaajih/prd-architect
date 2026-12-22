@@ -1,15 +1,32 @@
 # Verifikasi
 
+## Portabilitas
+
+Pengujian membedakan kemampuan menyalin paket, menemukan skill, dan menjalankan instruksi. Hasil di satu klien tidak menjamin pemilihan otomatis atau keluaran identik pada klien lain.
+
+| Pemeriksaan | Hasil |
+| --- | --- |
+| Paket standar | Validator referensi Agent Skills dan validator Codex menerima paket. ZIP diekstrak ke folder terpisah, tautan diperiksa, lalu contoh dan pemeriksa dijalankan. |
+| Claude Code 2.1.347 | Inisialisasi lokal mencantumkan perintah `prd-architect` beserta deskripsi yang sesuai. Tidak ada permintaan model. |
+| OpenCode 2.5.1 | Daftar skill lokal dan pembacaan `SKILL.md` berhasil dari direktori pengguna bersama. Daftar awal sempat kosong saat pemindaian masih berjalan. |
+| CLI skills 1.12.2 | Di proyek sementara, 78 nama target eksplisit dari [daftar CLI](https://github.com/vercel-labs/skills/blob/v1.12.2/docs/agents.md) menghasilkan 21 jalur unik. Setelah normalisasi YAML dan spasi tepi, isi paket sesuai. Uji dengan wildcard melewati target yang folder proyeknya belum terdeteksi. |
+| Prompt pendek | Simulasi chat tanpa alat menemukan konflik pembatalan pesanan setelah pengiriman, siklus dua task dan celah uji sebelum pengiriman. |
+| Panduan satu file | Simulasi berbahasa Inggris menghasilkan PRD reservasi ruang, menangani permintaan serentak, memisahkan integrasi kalender dan memeriksa hubungan task secara manual. |
+
+Uji CLI memakai proyek sementara dengan direktori target simulasi, opsi `--project --copy` dan telemetri dimatikan. Angka 78 adalah jumlah target installer. Pengujian tidak menjalankan 78 model, mengunggah paket ke akun cloud, atau menguji antarmuka setiap editor.
+
 ## Pemeriksaan lokal
 
 Dari root repo, jalankan dengan Python 3.10+.
 
 ```sh
 python -B -m unittest discover -s tests -v
+python tools/build.py --check
+python tools/install.py shared claude --dry-run
 python skills/prd-architect/scripts/check_trace.py skills/prd-architect/references/example.md --handoff
 ```
 
-Tes mencakup hubungan lintas file, dependensi bercabang, ID duplikat, kerja di luar rilis, referensi hilang, siklus, blok kode, template kosong, input rusak dan validasi tanpa perubahan file. Contoh seharusnya menghasilkan urutan T1 lalu T2.
+Tes mencakup hubungan lintas file, dependensi bercabang, ID duplikat, kerja di luar rilis, referensi hilang, siklus, blok kode, template kosong, input rusak dan validasi tanpa perubahan file. Contoh seharusnya menghasilkan urutan T1 lalu T2. Tes distribusi juga memeriksa arsip, keterbacaan panduan tanpa file pendamping, lima tujuan proyek, folder khusus, instalasi ulang dan penolakan konflik tanpa menimpa perubahan lokal.
 
 Untuk menguji paket Codex, jalankan `quick_validate.py` dari skill sistem `skill-creator` terhadap folder `skills/prd-architect`. Validator eksternal membutuhkan PyYAML. Paket yang dipasang tetap mandiri.
 
