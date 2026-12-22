@@ -1,6 +1,6 @@
 # PRD Architect
 
-**[Bismaajih](https://github.com/Bismaajih)** · Agent Skills · Markdown · Prompt
+**[Bismaajih](https://github.com/Bismaajih)** · Agent Skills · Markdown · Prompt · [MIT](LICENSE)
 
 Ubah ide fitur menjadi PRD yang menjelaskan masalah pengguna, batas rilis, dan cara menguji setiap kebutuhan. Kamu juga bisa mengaudit PRD, menyatukan beberapa versi, atau menyusun tugas implementasi beserta dependensinya. Bahasa keluaran mengikuti permintaanmu.
 
@@ -87,6 +87,12 @@ python -B -m unittest discover -s tests -v
 ```
 
 Setelah menyunting sumber di `skills/prd-architect`, jalankan `python tools/build.py` untuk membangun ulang panduan lengkap dan ZIP. Prompt pendek dirawat tersendiri agar tetap ringkas.
+
+## Lisensi
+
+PRD Architect menggunakan [Lisensi MIT](LICENSE). Hak cipta © 2026 Bismaajih.
+
+Kamu boleh memakai, mengubah, dan mendistribusikan proyek ini, termasuk untuk keperluan komersial. Sertakan pemberitahuan hak cipta dan izin MIT dalam setiap salinan atau bagian substansial yang dibagikan. Jika membagikan prompt pendek secara terpisah, sertakan [salinan lisensi](portable/LICENSE).
 
 ## Dokumentasi platform
 

@@ -1,5 +1,6 @@
 ---
 name: prd-architect
+license: MIT
 description: "Create, interview for, merge, revise, or review a product requirements document (PRD) and turn it into a traceable delivery plan. Use for product discovery leading to a PRD, feature scope with acceptance criteria, or requests like buat PRD, gabungkan requirement, audit PRD, and pecah PRD jadi task. Skip routine coding, debugging, and pull request reviews."
 ---
 

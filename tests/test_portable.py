@@ -25,6 +25,17 @@ def snapshot(root):
 
 
 class Distributions(unittest.TestCase):
+    def test_license_is_preserved_in_every_distribution(self):
+        license_bytes = (ROOT / "LICENSE").read_bytes()
+        self.assertTrue(license_bytes.startswith(b"MIT License\n\nCopyright (c) 2026 Bismaajih\n"))
+        for folder in (build.SOURCE, build.PORTABLE):
+            self.assertEqual((folder / "LICENSE").read_bytes(), license_bytes)
+        metadata = (build.SOURCE / "SKILL.md").read_text(encoding="utf-8").split("---", 2)[1]
+        self.assertIn("license: MIT", metadata.splitlines())
+        self.assertTrue((build.PORTABLE / "PRD-Architect.md").read_bytes().endswith(license_bytes))
+        with ZipFile(build.PORTABLE / f"{NAME}.zip") as archive:
+            self.assertEqual(archive.read(f"{NAME}/LICENSE"), license_bytes)
+
     def test_reproducible_build(self):
         result = run(ROOT / "tools/build.py", "--check", cwd=ROOT.parent)
         self.assertEqual(result.returncode, 0, result.stderr)

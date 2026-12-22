@@ -10,7 +10,7 @@ SOURCE = ROOT / "skills" / "prd-architect"
 PORTABLE = ROOT / "portable"
 # Ship only reviewed runtime files, never local caches, test fixtures or repo metadata.
 FILES = (
-    "SKILL.md", "agents/openai.yaml", "assets/prd.md",
+    "SKILL.md", "LICENSE", "agents/openai.yaml", "assets/prd.md",
     "references/discovery.md", "references/review.md", "references/handoff.md",
     "references/trace.md", "references/example.md", "scripts/check_trace.py",
 )
@@ -79,16 +79,24 @@ def guide():
         return label
 
     text = re.sub(r"\[([^\]]+)\]\(([^)]+)\)", inline, "\n\n".join(sections))
-    return (text + "\n").encode("utf-8")
+    return (text + "\n\n---\n\n").encode("utf-8") + (ROOT / "LICENSE").read_bytes()
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--check", action="store_true", help="verify outputs without writing")
     args = parser.parse_args()
-    outputs = {"PRD-Architect.md": guide(), "prd-architect.zip": bundle()}
     if not args.check:
         PORTABLE.mkdir(exist_ok=True)
+    # Keep the license inside both independently distributed folders.
+    license_bytes = (ROOT / "LICENSE").read_bytes()
+    for folder in (SOURCE, PORTABLE):
+        copy = folder / "LICENSE"
+        if not copy.is_file() or copy.read_bytes() != license_bytes:
+            if args.check:
+                parser.error(f"Refresh {copy} using python tools/build.py")
+            copy.write_bytes(license_bytes)
+    outputs = {"PRD-Architect.md": guide(), "prd-architect.zip": bundle()}
     for name, data in outputs.items():
         target = PORTABLE / name
         if args.check:
